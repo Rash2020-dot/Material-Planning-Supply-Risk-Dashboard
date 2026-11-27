@@ -42,6 +42,28 @@ export default defineConfig(() => {
             fs.rmSync(distUploadedAssets, {recursive: true, force: true});
           }
           if (fs.existsSync(distDir)) {
+            const fallback404 = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecting...</title>
+    <script>
+      (function () {
+        var path = window.location.pathname;
+        var stripped = path.replace(/\\/docs(\\/.*)?$/, '/');
+        if (stripped !== path) {
+          window.location.replace(stripped + window.location.search + window.location.hash);
+        } else {
+          window.location.replace('./');
+        }
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
+`;
+            fs.writeFileSync(path.join(distDir, '404.html'), fallback404);
             fs.rmSync(docsDir, {recursive: true, force: true});
             fs.cpSync(distDir, docsDir, {recursive: true, force: true});
             fs.writeFileSync(path.join(docsDir, '.nojekyll'), '');
