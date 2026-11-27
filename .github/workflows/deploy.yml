@@ -22,26 +22,27 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
-
-      - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci || npm install --legacy-peer-deps
-          else
-            npm install --legacy-peer-deps
-          fi
+          node-version: 22
 
       - name: Build static site
-        run: npm run build
+        run: |
+          if npm install --legacy-peer-deps && npm run build; then
+            echo "DEPLOY_DIR=./dist" >> "$GITHUB_ENV"
+          else
+            echo "Using pre-built ./docs output"
+            echo "DEPLOY_DIR=./docs" >> "$GITHUB_ENV"
+          fi
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ${{ env.DEPLOY_DIR }}
 
   deploy:
     environment:

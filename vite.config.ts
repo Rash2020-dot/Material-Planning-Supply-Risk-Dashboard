@@ -37,6 +37,10 @@ export default defineConfig(() => {
           }
           const distDir = path.resolve(__dirname, 'dist');
           const docsDir = path.resolve(__dirname, 'docs');
+          const distUploadedAssets = path.join(distDir, 'assets', 'aistudio');
+          if (fs.existsSync(distUploadedAssets)) {
+            fs.rmSync(distUploadedAssets, {recursive: true, force: true});
+          }
           if (fs.existsSync(distDir)) {
             fs.rmSync(docsDir, {recursive: true, force: true});
             fs.cpSync(distDir, docsDir, {recursive: true, force: true});
