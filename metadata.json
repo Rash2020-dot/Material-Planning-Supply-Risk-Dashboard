@@ -1,0 +1,6 @@
+{
+  "name": "Executive Raw Material & Production Planning Dashboard",
+  "description": "Multi-plant raw material demand aggregation, 8-week stock run-out risk analysis, and Excel planning dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
