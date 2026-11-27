@@ -4,21 +4,13 @@ Multi-plant raw material demand aggregation and 8-week stock run-out risk analys
 
 ## Host on GitHub Pages
 
-This project is pre-configured for **GitHub Pages** (`base: './'` in `vite.config.ts` and an automated workflow in `.github/workflows/deploy.yml`).
+This repository works with **any** GitHub Pages setting:
 
-1. Create a new repository on GitHub and push this project to the `main` branch:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit: Raw Material Planning Dashboard"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/<your-repo>.git
-   git push -u origin main
-   ```
-2. Open your repository on GitHub and go to **Settings → Pages**.
-3. Under **Build and deployment → Source**, select **GitHub Actions**.
-4. Your site will automatically build and deploy to:
-   `https://<your-username>.github.io/<your-repo>/`
+1. Push all files to your GitHub repository (`main` branch).
+2. Go to **Settings → Pages**:
+   - **Recommended (Fastest):** Under **Build and deployment → Source**, choose **Deploy from a branch**, select **`main`** and **`/docs`** (or **`/ (root)`** — it automatically opens the pre-built site in `docs/`), then click **Save**.
+   - **Or via GitHub Actions:** Under **Source**, choose **GitHub Actions** to automatically rebuild on every push to `main`.
+3. Click **Visit site** once deployment finishes.
 
 ## Local Development
 
@@ -27,7 +19,7 @@ npm install
 npm run dev
 ```
 
-To create a production build locally:
+To rebuild both `dist/` and `docs/` after editing source code:
 
 ```bash
 npm run build

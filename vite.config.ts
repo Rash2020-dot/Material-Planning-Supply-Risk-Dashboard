@@ -28,6 +28,22 @@ export default defineConfig(() => {
           }
         },
       },
+      {
+        name: 'sync-docs-for-github-pages',
+        apply: 'build',
+        closeBundle(error?: Error): void {
+          if (error) {
+            return;
+          }
+          const distDir = path.resolve(__dirname, 'dist');
+          const docsDir = path.resolve(__dirname, 'docs');
+          if (fs.existsSync(distDir)) {
+            fs.rmSync(docsDir, {recursive: true, force: true});
+            fs.cpSync(distDir, docsDir, {recursive: true, force: true});
+            fs.writeFileSync(path.join(docsDir, '.nojekyll'), '');
+          }
+        },
+      },
     ],
     resolve: {
       alias: {

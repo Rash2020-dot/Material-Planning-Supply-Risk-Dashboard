@@ -29,5 +29,16 @@
   <body class="bg-slate-100 text-slate-800 min-h-screen antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // If hosted directly from raw repository root (e.g., GitHub Pages "Deploy from a branch" -> main / root),
+      // redirect automatically to the pre-built static app in ./docs/index.html.
+      (function () {
+        var isRawSource = !!document.querySelector('script[src*="/src/main.tsx"]');
+        var isViteDev = !!document.querySelector('script[src*="/@vite/client"]');
+        if (isRawSource && !isViteDev) {
+          window.location.replace('./docs/index.html' + window.location.search + window.location.hash);
+        }
+      })();
+    </script>
   </body>
 </html>
